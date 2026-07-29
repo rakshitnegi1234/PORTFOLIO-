@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+textarea,
+input {
+  cursor: text;
+}
+
+@theme {
+  --font-xp: Tahoma, Verdana, Segoe UI, sans-serif;
+}
+
+@utility shadow-xp-label {
+  text-shadow:
+    1px 1px 1px rgb(0 0 0 / 90%),
+    -1px 1px 1px rgb(0 0 0 / 70%),
+    1px -1px 1px rgb(0 0 0 / 70%);
+}
+
+@keyframes boot-scroll {
+  from {
+    transform: translateX(-70%);
+  }
+
+  to {
+    transform: translateX(55%);
+  }
+}
+
+.boot-loader {
+  animation: boot-scroll 1.05s linear infinite;
+}
+
+@keyframes shutdown-slide {
+  from {
+    transform: translateX(-115%);
+  }
+
+  to {
+    transform: translateX(230%);
+  }
+}
+
+.shutdown-progress {
+  animation: shutdown-slide 1.6s ease-in-out infinite;
+}
+
+@keyframes desktop-icon-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 0.35;
+  }
+
+  70% {
+    opacity: 0.85;
+  }
+}
+
+.desktop-icon-blink {
+  animation: desktop-icon-blink 180ms steps(2, end);
+}
+
+@keyframes crt-flicker {
+  0%,
+  92%,
+  100% {
+    opacity: 0.16;
+  }
+
+  94% {
+    opacity: 0.25;
+  }
+
+  96% {
+    opacity: 0.1;
+  }
+}
+
+.crt-scanlines {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 8%) 0,
+      rgb(255 255 255 / 8%) 1px,
+      rgb(0 0 0 / 10%) 2px,
+      rgb(0 0 0 / 10%) 4px
+    );
+  mix-blend-mode: overlay;
+  animation: crt-flicker 4.5s linear infinite;
+}
+
+.crt-vignette {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgb(255 255 255 / 0%) 50%,
+      rgb(0 0 0 / 22%) 78%,
+      rgb(0 0 0 / 38%) 100%
+    );
+}
